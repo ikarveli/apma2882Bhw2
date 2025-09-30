@@ -1,30 +1,23 @@
 CC = gcc
-GEN = generator
-SOL = solver
-SOL_FULL = solver_full
-CFLAGS = -Wall -Wextra -Wpedantic -std=c99 -g
+CFLAGS = -O3 -march=native -ffast-math -Wall -Wextra
+TARGET = matvec_perf
+SOURCE = src/matvec_performance.c
 
-GEN_HEADERS = common.h generator.h
-GEN_OBJS = generator.c common.c
+.PHONY: all clean run plot test
 
-SOL_HEADERS = common.h solver.h
-SOL_OBJS = solver.c common.c
+all: $(TARGET)
 
-EXECS = $(GEN) $(SOL) $(SOL_FULL) 
+$(TARGET): $(SOURCE)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SOURCE) -lm
 
-all: $(EXECS)
+run: $(TARGET)
+	./$(TARGET)
 
-$(GEN): $(GEN_HEADERS) $(GEN_OBJS)
-	$(CC) $(CFLAGS) -o $(GEN) $(GEN_OBJS)
+plot: performance_data.csv
+	python3 roofline_plot.py
 
-
-$(SOL): $(SOL_HEADERS) $(SOL_OBJS)
-	$(CC) $(CFLAGS) -o $(SOL) $(SOL_OBJS)
-	
-
-$(SOL_FULL): $(SOL_OBJS) $(SOL_HEADERS)
-	$(CC) $(CFLAGS) -o $(SOL_FULL) -DFULL $(SOL_OBJS)
-
+test: $(TARGET)
+	./$(TARGET) | head -20
 
 clean:
-	rm -f $(EXECS)
+	rm -f $(TARGET) performance_data.csv roofline_model.png

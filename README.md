@@ -1,9 +1,3 @@
-```
-  __  __               
- |  \/  |              
- | \  / | __ _ _______ 
- | |\/| |/ _` |_  / _ \
- | |  | | (_| |/ /  __/
- |_|  |_|\__,_/___\___|
-```
-
+To run the code simply go:
+chmod +x run_analysis.sh
+./run_analysis.sh
